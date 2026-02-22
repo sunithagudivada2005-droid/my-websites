@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Sri Karakachettu Polamamba Ammavaru Temple</title>
+    <style>
+        :root {
+            --primary-gold: #D4A017;
+            --primary-maroon: #6B1A24;
+            --soft-cream: #FDF8F0;
+            --pure-white: #FFFFFF;
+            --deep-charcoal: #2A1A10;
+            --warm-beige: #F5F0E8;
+            --soft-shadow: rgba(212, 160, 23, 0.12);
+        } 
+body {
+
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5da99, #f9d569, #f58c6c);
+    background-attachment: fixed;
+}
+
+        body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #e0c3fc,
+        #8ec5fc
+    );
+
+    min-height: 100vh;
+}
+   /* Temple Style Popup */
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(107, 26, 36, 0.6); /* soft maroon overlay */
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #FFF8EC, #FDF3DC);
+    padding: 40px;
+    border-radius: 20px;
+    width: 95%;
+    max-width: 900px;   /* Bigger size */
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+    border: 3px solid #D4A017;
+}
+
+.popup-content h2 {
+    text-align: center;
+    color: #6B1A24;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-decoration: underline;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #6B1A24;
+    font-weight: bold;
+}
+
+.popup-img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+
+        /* UPALAYALU Section Styling */
+
+#upalayalu {
+  background-color: #fcfaf5;
+  padding: 40px 20px;
+  border-radius: 10px;
+  margin: 30px auto;
+  max-width: 900px;
+  font-family: Arial, sans-serif;
+}
+
+#upalayalu h2 {
+  text-align: center;
+  color: #d4aeae;
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-decoration: underline;
+}
+
+#upalayalu h3 {
+  color: #d84315;
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+#upalayalu p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 16px;
+  margin-top: 8px;
+  text-align: justify;
+}
+
+/* Hover Effect */
+#upalayalu h3:hover {
+  color: #8e24aa;
+  transition: 0.3s;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, 'Noto Sans Telugu', sans-serif;
+            line-height: 1.9;
+            color: var(--deep-charcoal);
+            background: linear-gradient(180deg, 
+                #FAF7F2 0%, 
+                #F0EDE3 30%, 
+                #E8E2D8 70%, 
+                #DCD6CC 100%);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Elegant Minimal Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-maroon), var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--deep-charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(253, 252, 247, 0.1);
+            color: var(--primary-maroon);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-maroon);
+            margin: 3px 0;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Hero - Aesthetic Full Screen */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(107,26,36,0.75), rgba(107,26,36,0.75)),
+                        url('pic1.jpeg') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(212,160,23,0.2) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            line-line: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-gold), #E8B923);
+            color: var(--primary-maroon);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(212,160,23,0.4);
+            transition: all 0.4s ease;
+            border: 2px solid var(--primary-gold);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(212,160,23,0.6);
+        }
+
+        /* Full Length Content Sections - NO BLOCKS, NO YELLOW LINE */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 600;
+            color: var(--primary-maroon);
+            margin-bottom: 3rem;
+            /* ✅ NO YELLOW LINE - REMOVED ::after */
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .content-text {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: var(--deep-charcoal);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .full-image {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 4rem;
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: block;
+        }
+        .popup-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+
+    max-height: 80vh;     /* IMPORTANT */
+    overflow-y: auto;     /* IMPORTANT */
+}
+
+        .full-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Cards - Minimal Elegant */
+        .features-grid {
+            display: grid;
+            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            max-width: 1000px;
+            margin: 4rem auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(243, 235, 235, 0.4);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+        }
+
+        .feature-title {
+            color: var(--primary-maroon);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Donation Sections */
+        .donation-highlight {
+            background: linear-gradient(135deg, 
+                rgba(255, 253, 248, 0.4) 0%, 
+                rgba(212, 160, 23, 0.1) 100%);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: rgba(255,255,255,0.98);
+                width: 100%;
+                text-align: center;
+                padding: 2rem 0;
+                transition: 0.3s;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-maroon), #8B2E37);
+            color: white;
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            opacity: 0.95;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Elegant Minimal Header -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">ॐ Sri Karakachettu Polamamba</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#temple-complex">Temple</a></li>
+                <li><a href="#yaga">Yaga Sala</a></li>
+                <li><a href="#main-deity">Deity</a></li>
+                <li><a href="#function-hall">Hall</a></li>
+                <li><a href="#bank-donations">Bank</a></li>
+                <li><a href="#e-hundi">E-Hundi</a></li>
+                <li><a href="#sevas">Sevas</a></li>
+                <li><a href="#contact">Visit</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Aesthetic Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Sri Sri Karakachettu<br>Polamamba Ammavaru</h1>
+            <p class="hero-subtitle">
+                Gramadevatha of Fourteen Coastal Villages<br>
+                Samudra Devata & Sarpa Devata
+            </p>
+            <a href="#temple-complex" class="cta-button">Discover Sacred Temple</a>
+        </div>
+    </section>
+    <!-- Temple History Popup Button -->
+<div style="text-align:center; margin:40px;">
+    <button onclick="openPopup()" 
+        style="padding:15px 35px; background:linear-gradient(135deg,#D4A017,#E8B923); 
+        color:#6B1A24; font-weight:600; border:none; border-radius:30px; cursor:pointer; font-size:16px;">
+        View Temple History
+    </button>
+</div>
+
+<!-- Popup -->
+<div id="imagePopup" class="popup">
+    <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <h2>TEMPLE HISTORY</h2>
+
+        <img src="pic12.jpeg" class="popup-img">
+        <img src="pic3.jpeg" class="popup-img">
+
+    </div>
+</div>
+    <!-- Full Length Aesthetic Content -->
+    <section id="temple-complex">
+        <div class="container">
+            <h2 class="section-title">Temple Complex</h2>
+            <div class="content-wrapper">
+                <p class="content-text">
+                    This is the entire temple complex dedicated to Goddess Polamamba Ammavaru. The temple stands as a sacred and powerful spiritual center for devotees. Goddess Polamamba is believed to be a self-manifested deity, born by divine nature and endowed with supreme powers. Devotees worship Her with deep faith, believing that She protects them, fulfills their wishes, and blesses them with strength, prosperity and well-being.
+                </p>
+            </div>
+            <img src="pic6.jpeg" alt="Complete Temple Complex" class="full-image">
+        </div>
+    </section>
+
+    <section id="maddi">
+        <div class="container">
+            <h2 class="section-title">Maddi Family Sacred Home</h2>
+            <div class="content-wrapper">
+                <p class="content-text">
+                    This is the home of the Maddi family. The Goddess appeared in the dreams of the fishermen and instructed them to hand over Her idol to the Maddi family lineage. Following Her divine command, the Maddi family installed and consecrated the Goddess on this sacred platform (Gadde).
+                </p>
+            </div>
+            <img src="pic11.jpeg" alt="Complete Temple Complex" class="full-image">
+        </div>
+    </section>
+
+    <section id="temple-history">
+    <div class="container">
+        <h2 class="section-title">Temple History</h2>
+
+        <div class="content-wrapper">
+            <p class="content-text">
+                Sri Sri Karakachettu Polamamba Ammavaru is believed to be a self-manifested deity who appeared before the 16th century and possesses a glorious and unique history. During the period when the French and Portuguese were engaged in trade along the eastern coast of India, a group of fishermen from Pedajalari Peta went into the sea for fishing. While casting their nets, they miraculously discovered the idol of the Goddess in the sea.
+            </p>
+
+            <p class="content-text">
+                The fishermen worshipped the idol with devotion for a few days. One night, the Goddess appeared in their dream and instructed them to hand over her idol to the Maddi clan of Pedda Waltair. Obeying her divine command, the fishermen entrusted the idol to the Maddi lineage, who worshipped her with reverence. After some time, the Goddess again appeared in their dreams and directed them to consecrate her beneath a Karaka tree located near cashew (Jeedi) trees. Following her instructions, the idol was installed under the Karaka Chettu. From that time onward, she became famous as Karakachettu Polamamba Ammavaru.
+            </p>
+
+            <p class="content-text">
+                The Goddess is revered as the Gramadevatha (village deity) of fourteen coastal villages along the seashore. Every year, a grand and magnificent Jatara (fair) is celebrated in the month of Chaitra with great devotion and enthusiasm. On the festival day, devotees traditionally throw cashew fruits (Jeedipallu) onto the temple roof, which is why the Goddess is also affectionately known as Jeedipalla Ammavaru.
+            </p>
+
+            <p class="content-text">
+                The idol of the Goddess has distinctive divine features. She is depicted with three serpents on her head. In her right hands, she holds a lotus and a sword (Khadgam), and in her left hands, she holds a serpent and a kumkuma bharini. Since she was found in the sea, she is worshipped as Samudra Devata (Sea Goddess). Because she bears serpents on her head, she is also revered as Sarpa Devata (Serpent Goddess).
+            </p>
+
+            <p class="content-text">
+                On the right side of Polamamba Ammavaru is the idol of Kunchamamba Ammavaru, and on her left side is Neelamamba Ammavaru. Within the temple premises, there are sub-shrines dedicated to Nesthalamma, Bangaramma, Dandu Maremma, Kanaka Durgamma, Pidugulamma, Sattemma, Mutyalamma, and Pothuraju. The temple complex also includes a Gosala (cow shelter), Yaga Sala (sacrificial hall), and Kalyana Mandapam (marriage hall), making it a spiritually vibrant and culturally significant sacred center for devotees.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <section id="yaga">
+        <div class="container">
+            <h2 class="section-title">Yaga Sala</h2>
+            <div class="content-wrapper">
+                <p class="content-text">
+                    The Yagasala at Sri Sri Karakachettu Polamamba Ammavaru Temple is a sacred hall dedicated to performing Vedic rituals and homams. Special yagnas are conducted here during festivals, jatara, Ugadi, Shravan month, and other auspicious occasions.
+                </p>
+            </div>
+            <img src="pic2.jpeg" alt="Yaga Sala Sacred Fire Ritual Hall" class="full-image">
+            <div class="content-wrapper">
+                <p class="content-text">
+                    Priests perform homams invoking divine blessings for peace, prosperity, health, and protection of devotees. The Yagasala strengthens the spiritual atmosphere of the temple through the chanting of Vedic mantras and sacred fire rituals. Devotees can also participate or sponsor homams in the Yagasala seeking Ammavari's grace and blessings. Devotees gather seeking divine blessings, prosperity, peace and spiritual well-being.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="main-deity">
+        <div class="container">
+            <h2 class="section-title">Main Deity</h2>
+            <div class="content-wrapper">
+                <p class="content-text">
+                    This is the sacred idol of Goddess Polamamba Ammavaru enshrined in the Polamamba Mandiram. The divine presence of Ammavaru radiates spiritual energy and blessings to all devotees who visit the temple. Worshipped with deep faith and devotion, Goddess Polamamba is regarded as the protecting deity, showering prosperity, protection, and well-being upon her devotees.
+                </p>
+            </div>
+            <img src="pic4.jpeg" alt="Sacred idol of Goddess Polamamba Ammavaru" class="full-image">
+        </div>
+    </section>
+
+    <section id="polamamba-mandiram">
+        <div class="container">
+            <h2 class="section-title">Prayer Hall</h2>
+            <div class="content-wrapper">
+                <p class="content-text">
+                    This is the Polamamba Mandiram, located within the temple premises. Devotees sit here in a serene atmosphere, immersing themselves in a deep spiritual mood and devotion. The mandiram serves as a sacred space for prayer, meditation, and reflection. It is situated in front of the Upalayas, adding to the spiritual significance and harmonious layout of the temple complex.
+                </p>
+            </div>
+            <img src="pic5.jpeg" alt="Polamamba Mandiram sacred prayer hall" class="full-image">
+        </div>
+    </section>
+<div class="content-wrapper">
+                 <h2 class="section-title">Gosala</h2>
+                <p class="content-text">
+                    This is the Gosala situated within the temple premises. The temple is maintaining the Gosala with great care and devotion, ensuring the well-being of the cows. The maintenance and daily needs of the Gosala are supported through the generous offerings and contributions of devotees.The Gosala in Sri Sri Karakachettu Polamamba Ammavaru Temple premises is maintained with devotion and care.
+                      It provides shelter, nourishment, and medical care to cows, which are considered sacred in Sanatana Dharma.
+                      Devotees believe that serving cows in the Gosala brings spiritual merit and divine blessings.
+                      Contributions towards the Gosala support cow welfare, daily upkeep, and sustainable temple traditions.
+                </p>
+            </div>
+            <img src="pic3.jpeg" alt="Sacred Gosala cow shelter" class="full-image">
+        </div>
+    </section>
+
+    <section id="function-hall">
+        <div class="container">
+            <h2 class="section-title">AC Function Hall</h2>
+            <div class="content-wrapper">
+                <p class="content-text">
+                    This is the AC Function Hall located within the temple premises, with a spacious dining area beside it. The hall is well-equipped and provides a comfortable environment for hosting various functions and ceremonies. It can conveniently accommodate around 1,000 to 2,000 people, making it suitable for large gatherings, weddings and other auspicious events.
+                </p>
+            </div>
+            <img src="pic7.jpeg" alt="AC Function Hall with dining area" class="full-image">
+        </div>
+    </section>
+
+    <section id="bank-donations">
+        <div class="container">
+            <h2 class="section-title">Bank Donations</h2>
+            <div class="content-wrapper">
+                <div class="donation-highlight">
+                    <p class="content-text">
+                        Devotees can send their offerings to Ammavaru through this official bank account. The contributions received are utilized for the temple's daily rituals, maintenance, charitable activities, and developmental works. Through these sacred offerings, devotees express their faith and devotion and seek the divine blessings of Ammavaru.
+                    </p>
+                    <img src="pic8.jpeg" alt="Union Bank official temple account details" class="full-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="annadanam-account">
+    <div class="container">
+        <h2 class="section-title">Annadanam Account</h2>
+        <div class="content-wrapper">
+            <div class="donation-highlight">
+                <p class="content-text">
+                    This is the Annadanam account of Ammavaru. Devotees can send their offerings to this account specifically for Annadanam Seva.
+                    The sacred Annadanam is organized every Tuesday (Mangala Varam) at Ammavaru’s Annadhana Satram.
+                    Through their generous contributions, devotees participate in this noble service of providing free meals
+                    and receive the divine blessings of Ammavaru.
+                </p>
+
+                <img src="pic10.jpeg" 
+                     alt="Annadanam Bank Account Details" 
+                     class="full-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="e-hundi">
+        <div class="container">
+            <h2 class="section-title">E-Hundi</h2>
+            <div class="content-wrapper">
+                <div class="donation-highlight">
+                    <p class="content-text">
+                        This is the official QR code for the E-Hundi facility of the temple. Devotees can conveniently send their offerings by scanning this QR code. The donations received through this official E-Hundi are utilized for the temple's rituals, maintenance and service activities, allowing devotees to participate in the sacred service of Ammavaru from anywhere.
+                    </p>
+                    <p class="content-text">
+                        All donations offered to Sri Sri Karakachettu Polamamba Ammavaru Temple are directly credited to the official Ammavari temple account with complete transparency. Every single rupee contributed by devotees is utilized for the development of the temple, maintenance of the premises, conducting daily poojas, festivals, and providing various sevas to devotees. Donations made to the temple are eligible for Income Tax exemption under Section 80G.
+                    </p>
+                    <img src="pic9.jpeg" alt="Official E-Hundi QR Code TID 58661501" class="full-image">
+                </div>
+            </div>
+        </div>
+    </section>
+<section id="upalayalu">
+  <h2>UPALAYALU</h2>
+
+  <h3>Nesthalamma</h3>
+  <p>
+    Nesthalamma is worshipped as a protective village mother goddess who safeguards families and community bonds. 
+    She is believed to bless devotees with harmony, health, and protection from negative influences. 
+    Special prayers are offered to her during local festivals and family functions.
+  </p>
+
+  <h3>Bangaramma</h3>
+  <p>
+    Bangaramma is revered as a goddess symbolizing prosperity and well-being. 
+    Devotees believe she grants wealth, happiness, and auspiciousness to households. 
+    She is especially worshipped by women seeking family welfare and abundance.
+  </p>
+
+  <h3>Dandu Maremma</h3>
+  <p>
+    Dandu Maramma is worshipped as a powerful village guardian goddess who protects the community from evil forces and misfortunes. 
+    She is especially revered during times of epidemics, droughts, or social disturbances. 
+    Devotees perform special rituals and offer traditional prayers seeking her strength, protection, and blessings for the welfare of the village.
+  </p>
+
+  <h3>Kanaka Durgamma</h3>
+  <p>
+    Kanaka Durgamma is regarded as a form of Goddess Durga representing courage and divine strength. 
+    She blesses devotees with success, power, and protection from evil forces. 
+    Special poojas are performed to seek victory in challenges and personal growth.
+  </p>
+
+  <h3>Pidugulamma</h3>
+  <p>
+    Pidugulamma is revered as a powerful village goddess associated with protection from natural calamities and sudden dangers. 
+    She is believed to safeguard devotees from lightning, storms, and unforeseen misfortunes. 
+    Special prayers and offerings are made to seek her blessings for safety, protection, and the well-being of the entire community.
+  </p>
+
+  <h3>Sattemma</h3>
+  <p>
+    Sattemma is worshipped as a compassionate mother goddess associated with truth and righteousness. 
+    Devotees believe she resolves disputes and ensures justice within the community. 
+    She is often invoked for peace, unity, and moral strength.
+  </p>
+
+  <h3>Mutyalamma</h3>
+  <p>
+    Mutyalamma is a benevolent village deity associated with purity and blessings. 
+    She is believed to protect women and children and ensure family welfare. 
+    Festivals in her honor are celebrated with devotion and traditional rituals.
+  </p>
+
+  <h3>Pothuraju</h3>
+  <p>
+    Pothuraju is revered as the powerful guardian brother of village goddesses. 
+    He is considered the protector of temple boundaries and the village during festivals. 
+    During jatara celebrations, Pothuraju plays an important ritual role symbolizing strength and valor.
+  </p>
+
+</section>
+    <section id="sevas">
+        <div class="container">
+            <h2 class="section-title">Sevas & Services</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3 class="feature-title">Annadanam</h3>
+                    <p>Free sacred meals every Tuesday</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">Gosala Seva</h3>
+                    <p>Cow protection with devotion</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">80G Donations</h3>
+                    <p>Tax exempt contributions</p>
+                </div>
+            </div>
+            
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3 class="feature-title">Timings</h3>
+                    <p>Morning: 5AM-12PM<br>Evening: 4PM-8PM</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">Location</h3>
+                    <p>Pedda Waltair Area<br>Visakhapatnam, AP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2026 Sri Sri Karakachettu Polamamba Ammavaru Temple</p>
+                <p>ॐ सर्वं श्रीमद्गुरै नमः ॐ</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+    // your existing menu code
+
+    function openPopup() {
+        document.getElementById("imagePopup").style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("imagePopup").style.display = "none";
+    }
+
+        // Smooth mobile menu
+        document.querySelector('.menu-toggle').onclick = () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        };
+        function openPopup() {
+    document.getElementById("imagePopup").style.display = "flex";
+    document.body.style.overflow = "hidden";   // stop background scroll
+}
+
+function closePopup() {
+    document.getElementById("imagePopup").style.display = "none";
+    document.body.style.overflow = "auto";     // enable again
+}
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                document.querySelector('.nav-links')?.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
